@@ -2479,7 +2479,11 @@ fn certify(
                     certificate::Node { t: tb, uv: uvb },
                     tol,
                 )?;
-                bound = if here.is_finite() { bound.max(here) } else { f64::INFINITY };
+                bound = if here.is_finite() {
+                    bound.max(here)
+                } else {
+                    f64::INFINITY
+                };
             }
             worst = worst.max(bound);
             if bound > tol && !failing.contains(&j) {

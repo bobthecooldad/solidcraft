@@ -374,7 +374,11 @@ fn four_bent_rails_hold_the_curved_walls_between_the_flat_ones() {
     let v = body.volume(1e-10).unwrap();
     assert!((v - 120.0).abs() <= 1e-4 * 120.0, "{v} against 120");
     for z in [2.0, 5.0, 8.0, 12.0, 15.0, 18.0] {
-        let wall = if z < 10.0 { 1.0 + z / 10.0 } else { 3.0 - z / 10.0 };
+        let wall = if z < 10.0 {
+            1.0 + z / 10.0
+        } else {
+            3.0 - z / 10.0
+        };
         for side in [-1.0, 1.0] {
             let at = |y: f64| [0.0, side * y, z];
             assert_eq!(
