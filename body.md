@@ -9,13 +9,17 @@ A lock nut's nylon collar, a circlip's gap and a wing nut's wings are simplified
 
 Dimensions are as published by fasten.it and Westfield Fasteners, and from bd_warehouse (Apache-2.0). Names in every language were written for this change.
 
+The **Standard** choice lists only what the chosen part is in: a hex bolt's part threaded numbers need a modeled thread on a long enough bolt.
+
+From review, one point is left as it is: the few outline calculations for the new shapes stay in the engine beside the existing fastener outlines, not moved into solidcore.
+
 Changes a default: no
 
 Test change: the input key list of `parts.insert` gains `standard`, and the expected list of default sizes is reordered to match the families (the values are the same).
 
 ## Validation
 
-- `cargo test -p solidcraft-engine` part tests: 432 passed in the library, 64 in the integration binary, including one that builds every size of every new type as one body.
+- `cargo test -p solidcraft-engine` part tests: 522 passed in the library (`parts` filter and others), 67 in the integration binary, including one that builds every size of every new type as one body.
 - `cargo test -p solidcraft-ui-egui --lib -- parts`: 163 passed.
 - `cargo xtask lists`, `layers`, `ui-containers`, `assets`, `mesh-decisions`, `app-geometry` and `cargo clippy -p solidcraft-engine -p solidcraft-ui-egui --all-targets -- -D warnings`: clean.
 - The full `cargo xtask ci` was not run.
